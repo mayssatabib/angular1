@@ -22,3 +22,5 @@ import { NavigationComponent } from './shared/components/navigation/navigation.c
 export class AppComponent {
   title = 'sgp-medical';
 }
+
+// Implementation 
