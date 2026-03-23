@@ -1,0 +1,95 @@
+<div class="patient-card" [style.border-left-color]="couleurUrgence" (click)="selectionnerPatient()">
+  <div class="patient-card__header">
+    <div class="patient-card__avatar" [style.background-color]="couleurUrgence">
+      {{ initialles }}
+    </div>
+    <div class="patient-card__info">
+      <h3>{{ patient.prenom }} {{ patient.nom }}</h3>
+      <p class="patient-card__age">{{ patient.dateNaissance | age }} ans — {{ patient.sexe === 'M' ? 'Homme' : 'Femme' }}</p>
+    </div>
+    <div class="patient-card__badge" [ngSwitch]="patient.niveauUrgence">
+      <span *ngSwitchCase="'vert'" class="badge badge--vert">CCMU 1 - Stable</span>
+      <span *ngSwitchCase="'jaune'" class="badge badge--jaune">CCMU 2 - Peu grave</span>
+      <span *ngSwitchCase="'orange'" class="badge badge--orange">CCMU 3 - Grave</span>
+      <span *ngSwitchCase="'rouge'" class="badge badge--rouge">CCMU 4/5 - URGENT</span>
+      <span *ngSwitchDefault class="badge badge--gris">Non évalué</span>
+    </div>
+  </div>
+
+  <div class="patient-card__body">
+    <div class="patient-card__detail">
+      <span class="label">INS :</span>
+      <span [appSensitiveData]="!showSensitiveData" [attr.data-patient-id]="patient.id">
+        {{ patient.ins | insFormat }}
+      </span>
+    </div>
+
+    <div class="patient-card__detail">
+      <span class="label">Statut :</span>
+      <span [ngClass]="{
+        'statut-actif': patient.statut === 'actif',
+        'statut-inactif': patient.statut === 'inactif',
+        'statut-decede': patient.statut === 'decede',
+        'statut-transfere': patient.statut === 'transfere'
+      }">{{ patient.statut | titlecase }}</span>
+    </div>
+
+    <div class="patient-card__detail" *ngIf="patient.groupeSanguin">
+      <span class="label">Groupe sanguin :</span>
+      <span [ngSwitch]="patient.groupeSanguin">
+        <ng-container *ngSwitchCase="'O-'">{{ patient.groupeSanguin }} (Donneur universel)</ng-container>
+        <ng-container *ngSwitchCase="'AB+'">{{ patient.groupeSanguin }} (Receveur universel)</ng-container>
+        <ng-container *ngSwitchDefault>{{ patient.groupeSanguin }}</ng-container>
+      </span>
+    </div>
+
+    <!-- Indicateur allergies -->
+    <div class="patient-card__allergies" *ngIf="patient.allergies.length > 0">
+      <span class="allergie-icon" [title]="'Allergies : ' + patient.allergies.length">
+        ⚠️ {{ patient.allergies.length }} allergie(s)
+      </span>
+      <ul class="allergie-liste">
+        <li *ngFor="let a of patient.allergies">{{ a.substance }} ({{ a.severite }})</li>
+      </ul>
+    </div>
+
+    <!-- Constantes vitales résumé -->
+    <div class="patient-card__constantes" *ngIf="patient.dernieresConstantes">
+      <span class="label">SpO2 :</span>
+      <span [ngClass]="{
+        'valeur-normale': patient.dernieresConstantes.saturationO2! >= 95,
+        'valeur-attention': patient.dernieresConstantes.saturationO2! >= 90 && patient.dernieresConstantes.saturationO2! < 95,
+        'valeur-critique': patient.dernieresConstantes.saturationO2! < 90
+      }">{{ patient.dernieresConstantes.saturationO2 ?? 'N/A' }}%</span>
+
+      <span class="label" style="margin-left: 12px">TA :</span>
+      <span [ngStyle]="{
+        'color': patient.dernieresConstantes.tensionSystolique! > 140 ? '#e74c3c' : '#27ae60'
+      }">{{ patient.dernieresConstantes.tensionSystolique }}/{{ patient.dernieresConstantes.tensionDiastolique }} mmHg</span>
+    </div>
+  </div>
+
+  <div class="patient-card__actions">
+    <button class="btn btn--primary" (click)="$event.stopPropagation(); selectionnerPatient()">
+      Ouvrir le dossier
+    </button>
+    <button class="btn btn--urgence" (click)="$event.stopPropagation(); ouvrirModalUrgence()">
+      🚨 Urgence
+    </button>
+  </div>
+
+  <!-- Modal urgence -->
+  <div class="modal-overlay" *ngIf="showUrgenceModal" (click)="fermerModalUrgence()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h3>Signaler une urgence</h3>
+      <p>Patient : {{ patient.prenom }} {{ patient.nom }}</p>
+      <textarea [(ngModel)]="motifUrgence" placeholder="Motif de l'urgence..."></textarea>
+      <div class="modal__actions">
+        <button class="btn btn--urgence" (click)="signalerUrgence()" [disabled]="!motifUrgence.trim()">
+          Confirmer l'urgence
+        </button>
+        <button class="btn btn--secondary" (click)="fermerModalUrgence()">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>

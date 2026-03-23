@@ -1,0 +1,47 @@
+<div class="patient-list">
+  <div class="patient-list__header">
+    <h1>Liste des Patients</h1>
+    <button class="btn btn--primary" (click)="creerNouveauPatient()">+ Nouveau Patient</button>
+  </div>
+
+  <div class="patient-list__filters">
+    <input
+      type="text"
+      [(ngModel)]="filtreRecherche"
+      (input)="appliquerFiltres()"
+      placeholder="Rechercher par nom, prénom ou INS..."
+      class="search-input"
+    >
+    <select [(ngModel)]="filtreUrgence" (change)="appliquerFiltres()" class="filter-select">
+      <option value="">Tous les niveaux</option>
+      <option value="rouge">🔴 Urgent</option>
+      <option value="orange">🟠 Grave</option>
+      <option value="jaune">🟡 Peu grave</option>
+      <option value="vert">🟢 Stable</option>
+    </select>
+  </div>
+
+  <div class="patient-list__count">
+    {{ patientsFiltres.length }} patient(s) trouvé(s)
+  </div>
+
+  <div class="patient-list__content">
+    <app-patient-card
+      *ngFor="let patient of patientsFiltres;
+              let i = index;
+              let isFirst = first;
+              let isLast = last;
+              trackBy: trackByPatientId"
+      [patient]="patient"
+      [showSensitiveData]="authService.peutVoirDonneesSensibles()"
+      [class.premier-patient]="isFirst"
+      (patientSelected)="ouvrirDossier($event)"
+      (urgenceSignalee)="onUrgence($event)"
+    ></app-patient-card>
+  </div>
+
+  <div *ngIf="patientsFiltres.length === 0" class="patient-list__empty">
+    <p>Aucun patient trouvé.</p>
+    <p *ngIf="filtreRecherche || filtreUrgence">Essayez de modifier vos filtres de recherche.</p>
+  </div>
+</div>

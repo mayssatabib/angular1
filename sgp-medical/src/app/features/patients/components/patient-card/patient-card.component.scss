@@ -1,0 +1,178 @@
+.patient-card {
+  background: #fff;
+  border-radius: 12px;
+  border-left: 4px solid #95a5a6;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  &__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  &__info {
+    flex: 1;
+    h3 { margin: 0; font-size: 18px; color: #2c3e50; }
+  }
+
+  &__age {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #7f8c8d;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  &__detail {
+    font-size: 14px;
+    .label { color: #7f8c8d; margin-right: 8px; }
+  }
+
+  &__allergies {
+    background: #fff3cd;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    .allergie-icon { font-weight: 600; }
+    .allergie-liste {
+      margin: 4px 0 0 16px;
+      padding: 0;
+      font-size: 12px;
+    }
+  }
+
+  &__constantes {
+    font-size: 14px;
+    .label { color: #7f8c8d; margin-right: 4px; }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+  }
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &--vert   { background: #d4edda; color: #155724; }
+  &--jaune  { background: #fff3cd; color: #856d00; }
+  &--orange { background: #fde8d0; color: #b35400; }
+  &--rouge  { background: #f8d7da; color: #721c24; }
+  &--gris   { background: #e2e3e5; color: #383d41; }
+}
+
+.statut-actif    { color: #27ae60; font-weight: 600; }
+.statut-inactif  { color: #7f8c8d; }
+.statut-decede   { color: #e74c3c; }
+.statut-transfere { color: #3498db; }
+
+.valeur-normale  { color: #27ae60; font-weight: 600; }
+.valeur-attention { color: #e67e22; font-weight: 600; }
+.valeur-critique { color: #e74c3c; font-weight: 700; }
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s;
+
+  &--primary {
+    background: #3498db;
+    color: #fff;
+    &:hover { background: #2980b9; }
+  }
+
+  &--urgence {
+    background: #e74c3c;
+    color: #fff;
+    &:hover { background: #c0392b; }
+    &:disabled { background: #bdc3c7; cursor: not-allowed; }
+  }
+
+  &--secondary {
+    background: #ecf0f1;
+    color: #2c3e50;
+    &:hover { background: #d5dbdb; }
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 400px;
+  max-width: 90%;
+
+  h3 { margin: 0 0 12px; color: #e74c3c; }
+  p { color: #7f8c8d; margin: 0 0 16px; }
+
+  textarea {
+    width: 100%;
+    min-height: 80px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    font-family: inherit;
+    resize: vertical;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+}
+
+.donnee-masquee {
+  cursor: pointer;
+  color: #bdc3c7;
+  letter-spacing: 2px;
+}

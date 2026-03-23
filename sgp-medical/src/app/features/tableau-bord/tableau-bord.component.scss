@@ -1,0 +1,58 @@
+.tableau-bord {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+
+  h1 { margin: 0; font-size: 28px; color: #2c3e50; }
+  .subtitle { color: #7f8c8d; margin: 4px 0 32px; }
+  h2 { margin: 32px 0 16px; color: #2c3e50; }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+  &__value { font-size: 36px; font-weight: 700; }
+  &__label { font-size: 13px; color: #7f8c8d; margin-top: 4px; }
+
+  &--total    { background: #eaf2f8; .stat-card__value { color: #2980b9; } }
+  &--actifs   { background: #d5f5e3; .stat-card__value { color: #27ae60; } }
+  &--urgences { background: #fadbd8; .stat-card__value { color: #e74c3c; } }
+  &--allergies { background: #fef9e7; .stat-card__value { color: #f39c12; } }
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #2c3e50;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+
+  .action-icon { font-size: 28px; }
+}

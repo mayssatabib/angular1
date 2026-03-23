@@ -1,0 +1,123 @@
+.patient-form {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+
+  h2 { margin: 0 0 24px; color: #2c3e50; font-size: 24px; }
+
+  fieldset {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+
+    legend {
+      font-weight: 700;
+      color: #3498db;
+      font-size: 16px;
+      padding: 0 8px;
+    }
+  }
+}
+
+.champ {
+  margin-bottom: 16px;
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 4px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: #3498db;
+      box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+    }
+  }
+}
+
+.champ-row {
+  display: flex;
+  gap: 12px;
+  .champ { flex: 1; }
+}
+
+.erreur {
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.rangee {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+
+  input { flex: 1; padding: 8px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+}
+
+.allergie-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+
+  input, select {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s;
+
+  &--primary {
+    background: #3498db;
+    color: #fff;
+    &:hover { background: #2980b9; }
+    &:disabled { background: #bdc3c7; cursor: not-allowed; }
+  }
+
+  &--secondary {
+    background: #ecf0f1;
+    color: #2c3e50;
+    &:hover { background: #d5dbdb; }
+  }
+
+  &--danger {
+    background: #e74c3c;
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 13px;
+    &:hover { background: #c0392b; }
+  }
+}

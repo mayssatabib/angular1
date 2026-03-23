@@ -1,0 +1,45 @@
+<div class="tableau-bord">
+  <h1>Tableau de bord clinique</h1>
+  <p class="subtitle">Système de Gestion de Patients — Vue d'ensemble</p>
+
+  <div class="stats-grid">
+    <div class="stat-card stat-card--total">
+      <div class="stat-card__value">{{ statistiques.total }}</div>
+      <div class="stat-card__label">Patients enregistrés</div>
+    </div>
+    <div class="stat-card stat-card--actifs">
+      <div class="stat-card__value">{{ statistiques.actifs }}</div>
+      <div class="stat-card__label">Patients actifs</div>
+    </div>
+    <div class="stat-card stat-card--urgences">
+      <div class="stat-card__value">{{ statistiques.urgencesRouge }}</div>
+      <div class="stat-card__label">Urgences (rouge)</div>
+    </div>
+    <div class="stat-card stat-card--allergies">
+      <div class="stat-card__value">{{ statistiques.allergies }}</div>
+      <div class="stat-card__label">Avec allergies</div>
+    </div>
+  </div>
+
+  <div class="actions-rapides">
+    <h2>Actions rapides</h2>
+    <div class="actions-grid">
+      <a routerLink="/patients" class="action-btn">
+        <span class="action-icon">👥</span>
+        <span>Liste des patients</span>
+      </a>
+      <a routerLink="/patients/nouveau" class="action-btn">
+        <span class="action-icon">➕</span>
+        <span>Nouveau patient</span>
+      </a>
+      <a routerLink="/consultations" class="action-btn">
+        <span class="action-icon">🩺</span>
+        <span>Consultations</span>
+      </a>
+      <a routerLink="/ordonnances" class="action-btn">
+        <span class="action-icon">📋</span>
+        <span>Ordonnances</span>
+      </a>
+    </div>
+  </div>
+</div>

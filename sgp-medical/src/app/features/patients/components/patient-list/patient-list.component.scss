@@ -1,0 +1,75 @@
+.patient-list {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      color: #2c3e50;
+    }
+  }
+
+  &__filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  &__count {
+    color: #7f8c8d;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  &__empty {
+    text-align: center;
+    padding: 48px;
+    color: #7f8c8d;
+    p { margin: 8px 0; }
+  }
+}
+
+.search-input {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  &:focus { outline: none; border-color: #3498db; }
+}
+
+.filter-select {
+  padding: 10px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff;
+  &:focus { outline: none; border-color: #3498db; }
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s;
+
+  &--primary {
+    background: #3498db;
+    color: #fff;
+    &:hover { background: #2980b9; }
+  }
+}
+
+.premier-patient {
+  border-left-width: 6px !important;
+}

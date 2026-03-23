@@ -1,0 +1,53 @@
+.nav-medical {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  height: 60px;
+  background: #2c3e50;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 40px;
+  }
+
+  &__logo { font-size: 24px; }
+  &__title { font-weight: 700; font-size: 18px; }
+
+  &__links {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+
+    a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+
+      &:hover { color: #fff; background: rgba(255,255,255,0.1); }
+      &.actif { color: #fff; background: rgba(52,152,219,0.5); font-weight: 700; }
+    }
+  }
+
+  &__user {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  &__role {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__name { font-size: 14px; font-weight: 500; }
+}

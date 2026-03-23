@@ -1,0 +1,21 @@
+<nav class="nav-medical">
+  <div class="nav-medical__brand">
+    <span class="nav-medical__logo">🏥</span>
+    <span class="nav-medical__title">SGP Médical</span>
+  </div>
+
+  <div class="nav-medical__links">
+    <a routerLink="/tableau-de-bord" routerLinkActive="actif"
+       [routerLinkActiveOptions]="{exact: true}">
+      Tableau de bord
+    </a>
+    <a routerLink="/patients" routerLinkActive="actif">Patients</a>
+    <a routerLink="/consultations" routerLinkActive="actif">Consultations</a>
+    <a routerLink="/ordonnances" routerLinkActive="actif">Ordonnances</a>
+  </div>
+
+  <div class="nav-medical__user" *ngIf="authService.getUtilisateurConnecte() as user">
+    <span class="nav-medical__role">{{ user.role | titlecase }}</span>
+    <span class="nav-medical__name">Dr {{ user.prenom }} {{ user.nom }}</span>
+  </div>
+</nav>

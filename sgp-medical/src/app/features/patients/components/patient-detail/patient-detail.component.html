@@ -1,0 +1,136 @@
+<div class="patient-detail" *ngIf="patient">
+  <div class="patient-detail__header" [style.border-left-color]="couleurUrgence">
+    <div class="patient-detail__avatar" [style.background-color]="couleurUrgence">
+      {{ patient.prenom[0] }}{{ patient.nom[0] }}
+    </div>
+    <div class="patient-detail__identity">
+      <h1>{{ patient.prenom }} {{ patient.nom }}</h1>
+      <p>{{ patient.dateNaissance | age }} ans — {{ patient.sexe === 'M' ? 'Homme' : 'Femme' }}
+         — Groupe {{ patient.groupeSanguin ?? 'inconnu' }}</p>
+      <p class="ins">INS : <span [appSensitiveData]="true">{{ patient.ins | insFormat }}</span></p>
+    </div>
+    <div class="patient-detail__status">
+      <span class="badge" [ngClass]="{
+        'badge--vert': patient.niveauUrgence === 'vert',
+        'badge--jaune': patient.niveauUrgence === 'jaune',
+        'badge--orange': patient.niveauUrgence === 'orange',
+        'badge--rouge': patient.niveauUrgence === 'rouge'
+      }">{{ patient.niveauUrgence ?? 'Non évalué' | uppercase }}</span>
+    </div>
+  </div>
+
+  <nav class="patient-detail__tabs">
+    <button [class.active]="ongletActif === 'dossier'" (click)="changerOnglet('dossier')">Dossier</button>
+    <button [class.active]="ongletActif === 'constantes'" (click)="changerOnglet('constantes')">Constantes</button>
+    <button [class.active]="ongletActif === 'allergies'" (click)="changerOnglet('allergies')">Allergies</button>
+    <button [class.active]="ongletActif === 'traitements'" (click)="changerOnglet('traitements')">Traitements</button>
+  </nav>
+
+  <div class="patient-detail__content" [ngSwitch]="ongletActif">
+
+    <!-- Onglet Dossier -->
+    <div *ngSwitchCase="'dossier'" class="tab-content">
+      <h2>Informations générales</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Téléphone</span>
+          <span>{{ patient.telephone }}</span>
+        </div>
+        <div class="info-item" *ngIf="patient.email">
+          <span class="label">Email</span>
+          <span [appSensitiveData]="true">{{ patient.email }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Adresse</span>
+          <span>{{ patient.adresse.ligne1 }}, {{ patient.adresse.codePostal }} {{ patient.adresse.ville }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Statut</span>
+          <span>{{ patient.statut | titlecase }}</span>
+        </div>
+      </div>
+
+      <h3>Antécédents médicaux</h3>
+      <ul *ngIf="patient.antecedents.length > 0; else aucunAntecedent">
+        <li *ngFor="let atcd of patient.antecedents; let impair = odd" [class.impair]="impair">
+          {{ atcd }}
+        </li>
+      </ul>
+      <ng-template #aucunAntecedent><p class="vide">Aucun antécédent enregistré</p></ng-template>
+    </div>
+
+    <!-- Onglet Constantes -->
+    <div *ngSwitchCase="'constantes'" class="tab-content">
+      <h2>Dernières constantes vitales</h2>
+      <div *ngIf="patient.dernieresConstantes; else pasDeConstantes" class="constantes-grid">
+        <div class="constante-item">
+          <span class="label">Tension artérielle</span>
+          <span [ngStyle]="{'color': patient.dernieresConstantes.tensionSystolique! > 140 ? '#e74c3c' : '#27ae60'}">
+            {{ patient.dernieresConstantes.tensionSystolique }}/{{ patient.dernieresConstantes.tensionDiastolique }} mmHg
+          </span>
+        </div>
+        <div class="constante-item">
+          <span class="label">Fréquence cardiaque</span>
+          <span>{{ patient.dernieresConstantes.frequenceCardiaque }} bpm</span>
+        </div>
+        <div class="constante-item">
+          <span class="label">SpO2</span>
+          <span [ngClass]="{
+            'valeur-normale': patient.dernieresConstantes.saturationO2! >= 95,
+            'valeur-attention': patient.dernieresConstantes.saturationO2! >= 90 && patient.dernieresConstantes.saturationO2! < 95,
+            'valeur-critique': patient.dernieresConstantes.saturationO2! < 90
+          }">{{ patient.dernieresConstantes.saturationO2 }}%</span>
+        </div>
+        <div class="constante-item">
+          <span class="label">Température</span>
+          <span>{{ patient.dernieresConstantes.temperature }}°C</span>
+        </div>
+        <div class="constante-item">
+          <span class="label">Poids</span>
+          <span>{{ patient.dernieresConstantes.poids }} kg</span>
+        </div>
+        <div class="constante-item">
+          <span class="label">Taille</span>
+          <span>{{ patient.dernieresConstantes.taille }} cm</span>
+        </div>
+      </div>
+      <ng-template #pasDeConstantes><p class="vide">Aucune constante vitale enregistrée</p></ng-template>
+    </div>
+
+    <!-- Onglet Allergies -->
+    <div *ngSwitchCase="'allergies'" class="tab-content">
+      <h2>Allergies connues</h2>
+      <section *ngIf="patient.allergies.length > 0; else aucuneAllergie">
+        <div class="allergie-card" *ngFor="let a of patient.allergies">
+          <h4>{{ a.substance }}</h4>
+          <p><strong>Réaction :</strong> {{ a.reaction }}</p>
+          <p><strong>Sévérité :</strong>
+            <span [ngClass]="{
+              'severite-legere': a.severite === 'legere',
+              'severite-moderee': a.severite === 'moderee',
+              'severite-severe': a.severite === 'severe'
+            }">{{ a.severite | titlecase }}</span>
+          </p>
+          <p><strong>Déclarée le :</strong> {{ a.dateDeclaration | date:'dd/MM/yyyy' }}</p>
+        </div>
+      </section>
+      <ng-template #aucuneAllergie><p class="vide">Aucune allergie connue déclarée</p></ng-template>
+    </div>
+
+    <!-- Onglet Traitements -->
+    <div *ngSwitchCase="'traitements'" class="tab-content">
+      <h2>Traitements en cours</h2>
+      <ul *ngIf="patient.traitementEnCours.length > 0; else aucunTraitement" class="traitements">
+        <li *ngFor="let traitement of patient.traitementEnCours; let impair = odd" [class.impair]="impair">
+          <span class="medicament">{{ traitement }}</span>
+        </li>
+      </ul>
+      <ng-template #aucunTraitement><p class="vide">Aucun traitement en cours</p></ng-template>
+    </div>
+  </div>
+
+  <div class="patient-detail__actions">
+    <button class="btn btn--primary" [routerLink]="['/patients', patient.id, 'modifier']">Modifier</button>
+    <button class="btn btn--secondary" routerLink="/patients">Retour à la liste</button>
+  </div>
+</div>
